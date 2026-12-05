@@ -16,6 +16,7 @@ import keyIcon from './assets/icons/key-round.svg';
 import eyeIcon from './assets/icons/eye.svg';
 import lockIcon from './assets/icons/lock-keyhole.svg';
 import shieldLogin from './assets/icons/shield-login.svg';
+import { SurveyPage } from './pages/survey';
 import { DashboardPage } from './pages/dashboard';
 import { UserPage, UsersPage } from './pages/users';
 import { JobPage, JobsPage } from './pages/jobs';
@@ -156,7 +157,7 @@ function ChangePasswordForm({ forced, onDone, onSignOut }: { forced?: boolean; o
 // ─── layout (Figma: Sidebar 240 px + header + scrolling content) ───
 
 const NAV = [
-  { group: 'Overview', items: [{ key: '', label: 'Dashboard', icon: navDashboard }] },
+  { group: 'Overview', items: [{ key: '', label: 'Dashboard', icon: navDashboard }, { key: 'survey', label: 'Опрос', icon: navFeedback }] },
   { group: 'Management', items: [{ key: 'users', label: 'Users', icon: navUsers }, { key: 'jobs', label: 'Jobs', icon: navJobs },
                                  { key: 'media', label: 'Media', icon: navMedia }] },
   { group: 'Safety', items: [{ key: 'moderation', label: 'Moderation', icon: navModeration, count: 'reports' as const },
@@ -182,6 +183,7 @@ function Shell({ admin, onSignOut }: { admin: Admin; onSignOut: () => void }) {
   }, [section, id]);
   let page: ReactNode;
   if (!section) page = <DashboardPage />;
+  else if (section === 'survey') page = <SurveyPage />;
   else if (section === 'users') page = id ? <UserPage id={id} /> : <UsersPage />;
   else if (section === 'jobs') page = id ? <JobPage id={id} /> : <JobsPage owner={route.params.get('owner')} />;
   else if (section === 'media') page = <MediaPage owner={route.params.get('owner')} />;

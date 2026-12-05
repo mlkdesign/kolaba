@@ -3,6 +3,7 @@
 // admin_logs. All SQL is parameterised; every body is validated with zod; request bodies are capped at 16 KB.
 import { eraseAccount, erasureOf } from '../lib/erase';
 import { DEFAULT_PLAN_CONFIG, jobPostsUsage, loadPlanConfig, validPlanConfig } from '../lib/entitlements';
+import { surveyAdmin } from './survey';
 import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { z } from 'zod';
@@ -140,6 +141,7 @@ admin.post('/login', async (c) => {
 });
 
 admin.use('*', requireAdmin);
+admin.route('/survey', surveyAdmin);
 
 admin.get('/me', (c) => {
   const a = current(c);
